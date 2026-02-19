@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رمضان احلى مع صبصب</title>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts للخطوط العربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Amiri', sans-serif;
+            background: linear-gradient(145deg, #1e1a2f 0%, #4a2e4d 50%, #d4a373 100%);
+            color: #ffecd1;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* طبقة خلفية بنقوش */
+        .background-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path d="M20 20 L30 10 L40 20 L50 5 L60 20 L70 10 L80 20 L75 35 L85 45 L70 50 L80 65 L65 60 L55 75 L45 75 L35 60 L20 65 L30 50 L15 45 L25 35 Z" fill="%23ffd966"/><circle cx="50" cy="30" r="5" fill="%23f4a261"/></svg>');
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* حاوية الزينة الثابتة والمتحركة */
+        .decorations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* العناصر الثابتة العائمة (لإضفاء العمق) */
+        .deco-item {
+            position: absolute;
+            font-size: 2.5rem;
+            color: rgba(255, 215, 0, 0.7);
+            filter: drop-shadow(0 0 10px #ffb347);
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .deco-item:nth-child(1) { top: 5%; left: 2%; animation-duration: 8s; font-size: 3rem; }
+        .deco-item:nth-child(2) { top: 15%; right: 5%; animation-duration: 5s; font-size: 2.2rem; }
+        .deco-item:nth-child(3) { bottom: 20%; left: 10%; animation-duration: 7s; font-size: 3.5rem; }
+        .deco-item:nth-child(4) { bottom: 5%; right: 15%; animation-duration: 9s; font-size: 2.8rem; }
+        .deco-item:nth-child(5) { top: 40%; left: 20%; animation-duration: 6.5s; font-size: 2rem; }
+        .deco-item:nth-child(6) { top: 70%; right: 25%; animation-duration: 5.5s; font-size: 3.2rem; }
+        .deco-item:nth-child(7) { top: 10%; left: 40%; animation-duration: 7.5s; font-size: 2.6rem; }
+        .deco-item:nth-child(8) { bottom: 30%; right: 5%; animation-duration: 8.2s; font-size: 3rem; }
+        .deco-item:nth-child(9) { top: 80%; left: 70%; animation-duration: 6.2s; font-size: 2.4rem; }
+        .deco-item:nth-child(10) { top: 45%; right: 60%; animation-duration: 9.5s; font-size: 3.3rem; }
+        .deco-item:nth-child(11) { bottom: 15%; left: 85%; animation-duration: 7.8s; font-size: 2.7rem; }
+        .deco-item:nth-child(12) { top: 60%; left: 50%; animation-duration: 5.2s; font-size: 3.1rem; }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 0.8; }
+            50% { transform: translateY(-20px) rotate(5deg); opacity: 1; }
+            100% { transform: translateY(0px) rotate(0deg); opacity: 0.8; }
+        }
+
+        /* زينة السقوط (تظهر من الأعلى وتستقر) */
+        .falling-items {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .falling-item {
+            position: absolute;
+            font-size: 2rem;
+            color: #f6e58d;
+            filter: drop-shadow(0 0 15px #f39c12);
+            opacity: 0;
+            animation: fall 3s forwards;
+            animation-timing-function: cubic-bezier(0.25, 0.1, 0.15, 1);
+        }
+
+        /* مواضع بداية مختلفة للسقوط */
+        .falling-item:nth-child(1) { left: 10%; animation-delay: 0.1s; font-size: 2.5rem; }
+        .falling-item:nth-child(2) { left: 25%; animation-delay: 0.4s; font-size: 2rem; }
+        .falling-item:nth-child(3) { left: 40%; animation-delay: 0.7s; font-size: 3rem; }
+        .falling-item:nth-child(4) { left: 55%; animation-delay: 0.2s; font-size: 2.2rem; }
+        .falling-item:nth-child(5) { left: 70%; animation-delay: 0.9s; font-size: 2.8rem; }
+        .falling-item:nth-child(6) { left: 85%; animation-delay: 0.5s; font-size: 2.3rem; }
+        .falling-item:nth-child(7) { left: 15%; animation-delay: 0.6s; font-size: 3.2rem; }
+        .falling-item:nth-child(8) { left: 50%; animation-delay: 0.3s; font-size: 2.6rem; }
+        .falling-item:nth-child(9) { left: 75%; animation-delay: 0.8s; font-size: 2.1rem; }
+        .falling-item:nth-child(10) { left: 95%; animation-delay: 0.15s; font-size: 2.7rem; }
+
+        @keyframes fall {
+            0% {
+                top: -20%;
+                opacity: 1;
+                transform: rotate(0deg);
+            }
+            70% {
+                opacity: 1;
+                transform: rotate(10deg);
+            }
+            85% {
+                top: 85vh; /* نزول لأسفل ولكن يبقى ثابتاً بعد ذلك */
+                opacity: 0.9;
+            }
+            100% {
+                top: 80vh; /* يستقر في منطقة قريبة من الأسفل */
+                opacity: 0.6;
+                transform: rotate(5deg);
+            }
+        }
+
+        /* المحتوى الرئيسي */
+        .content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            width: 100%;
+            background: rgba(30, 20, 40, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 50px 20px 50px 20px;
+            border: 2px solid #d4a373;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 30px #ffb347;
+            padding: 40px 30px;
+            text-align: center;
+            margin: 40px 0;
+            animation: glow 3s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 20px #d4a373; }
+            to { box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 40px #f4d03f; }
+        }
+
+        .main-message {
+            margin-bottom: 30px;
+        }
+
+        .ramadan-phrase {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #f9e79f;
+            text-shadow: 0 0 10px #e67e22, 0 0 20px #f1c40f;
+            animation: slideDown 1.5s ease-out, pulse 2s infinite 1.5s;
+            line-height: 1.3;
+        }
+
+        .greeting {
+            font-size: 1.8rem;
+            color: #fad7a0;
+            margin-top: 10px;
+            background: rgba(0,0,0,0.3);
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
+            border: 1px solid #e67e22;
+            animation: fadeIn 2s;
+        }
+
+        @keyframes slideDown {
+            0% { opacity: 0; transform: translateY(-200px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { text-shadow: 0 0 10px #e67e22, 0 0 20px #f1c40f; }
+            50% { text-shadow: 0 0 20px #f39c12, 0 0 40px #f4d03f; }
+            100% { text-shadow: 0 0 10px #e67e22, 0 0 20px #f1c40f; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* الفوتر - أصبح أصغر وأسفل الصفحة */
+        .footer {
+            margin-top: 60px;
+            margin-bottom: 20px;
+            font-size: 1.5rem; /* تصغير الخط */
+            font-weight: bold;
+            color: #ffe5b4;
+            background: linear-gradient(90deg, transparent, #8e5c3e, transparent);
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-shadow: 0 0 10px #e67e22;
+            animation: shine 3s infinite;
+            border: 1px solid #d4a373;
+            display: inline-block; /* لكي لا يأخذ عرض كامل */
+        }
+
+        @keyframes shine {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* نجوم متحركة خلفية */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, #fff6, 2px, transparent 2px),
+                        radial-gradient(circle at 80% 70%, #fff9, 2px, transparent 2px),
+                        radial-gradient(circle at 40% 80%, #ffd966, 3px, transparent 3px);
+            background-size: 200px 200px;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .small-note {
+            font-size: 1.2rem;
+            color: #e0bb87;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            .ramadan-phrase {
+                font-size: 2.5rem;
+            }
+            .greeting {
+                font-size: 1.2rem;
+            }
+            .footer {
+                font-size: 1.2rem;
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- طبقة خلفية بنقوش -->
+    <div class="background-pattern"></div>
+    <!-- نجوم متحركة -->
+    <div class="stars"></div>
+
+    <!-- الزينة الثابتة العائمة (الموجودة باستمرار) -->
+    <div class="decorations">
+        <div class="deco-item"><i class="fas fa-moon"></i></div>
+        <div class="deco-item"><i class="fas fa-star"></i></div>
+        <div class="deco-item"><i class="fas fa-lantern"></i></div>
+        <div class="deco-item"><i class="fas fa-crescent"></i></div>
+        <div class="deco-item"><i class="fas fa-cloud-moon"></i></div>
+        <div class="deco-item"><i class="fas fa-star-and-crescent"></i></div>
+        <div class="deco-item"><i class="fas fa-mosque"></i></div>
+        <div class="deco-item"><i class="fas fa-lightbulb"></i></div>
+        <div class="deco-item"><i class="fas fa-crown"></i></div>
+        <div class="deco-item"><i class="fas fa-gem"></i></div>
+        <div class="deco-item"><i class="fas fa-tree"></i></div>
+        <div class="deco-item"><i class="fas fa-kaaba"></i></div>
+    </div>
+
+    <!-- زينة السقوط (تظهر مرة واحدة عند التحميل) -->
+    <div class="falling-items">
+        <div class="falling-item"><i class="fas fa-lantern"></i></div>
+        <div class="falling-item"><i class="fas fa-star"></i></div>
+        <div class="falling-item"><i class="fas fa-moon"></i></div>
+        <div class="falling-item"><i class="fas fa-crown"></i></div>
+        <div class="falling-item"><i class="fas fa-gem"></i></div>
+        <div class="falling-item"><i class="fas fa-kaaba"></i></div>
+        <div class="falling-item"><i class="fas fa-mosque"></i></div>
+        <div class="falling-item"><i class="fas fa-crescent"></i></div>
+        <div class="falling-item"><i class="fas fa-lightbulb"></i></div>
+        <div class="falling-item"><i class="fas fa-tree"></i></div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="content">
+        <div class="main-message">
+            <div class="ramadan-phrase">🌙 رمضان أحلى مع صبصب 🌙</div>
+            <div class="greeting">🎉 معايدة من صاصي للأحباب بمناسبة رمضان 🎉</div>
+        </div>
+        <div class="small-note">
+            <i class="fas fa-heart" style="color: #ff6b6b;"></i> كل عام وأنتم بخير <i class="fas fa-heart" style="color: #ff6b6b;"></i>
+        </div>
+    </div>
+
+    <!-- التذييل (بحجم أصغر وفي الأسفل) -->
+    <div class="footer">
+        مباركة تتفوق على حمزاوي ✨
+    </div>
+
+    <!-- عنصر الصوت (يشتغل تلقائياً) -->
+    <audio id="ramadanAudio" autoplay loop preload="auto" playsinline style="display: none;">
+        <!-- حاول استخدام أكثر من مصدر لضمان التشغيل -->
+        <source src="https://archive.org/download/NashedRamadan/Nashed%20Ramadan.mp3" type="audio/mpeg">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        متصفحك لا يدعم تشغيل الصوت.
+    </audio>
+
+    <script>
+        // محاولة تشغيل الصوت بشكل إضافي (للتأكد)
+        window.addEventListener('load', function() {
+            const audio = document.getElementById('ramadanAudio');
+            // إذا لم يبدأ التشغيل تلقائياً بسبب سياسة المتصفح، نحاول تشغيله مرة أخرى
+            audio.play().catch(e => {
+                console.log("لم يتمكن من التشغيل التلقائي، قد يحتاج المستخدم إلى تفاعل.");
+                // يمكن إضافة رسالة صغيرة لكننا نلتزم بالطلب بدون أزرار
+            });
+        });
+
+        // إضافة حركات عشوائية للزينة الموجودة
+        const decoItems = document.querySelectorAll('.deco-item');
+        decoItems.forEach((item) => {
+            const delay = Math.random() * 3;
+            item.style.animationDelay = `${delay}s`;
+        });
+
+        // محاولة جعل بعض العناصر المتساقطة تظهر بشكل عشوائي قليلاً
+        const fallingItems = document.querySelectorAll('.falling-item');
+        fallingItems.forEach((item) => {
+            // إضافة قيمة عشوائية لليسار لتبدو طبيعية أكثر
+            const randomLeft = Math.random() * 90 + '%';
+            item.style.left = randomLeft;
+            const randomDelay = Math.random() * 1.5;
+            item.style.animationDelay = `${randomDelay}s`;
+        });
+    </script>
+</body>
+</html>
